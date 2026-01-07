@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinDash Pro | Gestão Financeira Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>FinDash</span>Pro
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Início</a>
+                <a href="#features" class="nav-link">Funcionalidades</a>
+                <a href="#how-it-works" class="nav-link">Como Funciona</a>
+                <a href="auth.html" class="nav-link">Login</a>
+                <div class="desktop-theme-toggle">
+                    <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <a href="auth.html?register=true" class="nav-btn">Cadastre-se Grátis</a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Controle suas <span class="highlight">finanças</span> de forma inteligente
+                </h1>
+                <p class="hero-subtitle">
+                    FinDash Pro é a ferramenta completa para gerenciar seu dinheiro, criar orçamentos e alcançar seus objetivos financeiros.
+                </p>
+                <div class="hero-buttons">
+                    <a href="auth.html?register=true" class="btn-primary">
+                        Começar Agora <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn-secondary">
+                        Saiba Mais
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-card">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <p class="preview-label">Saldo Total</p>
+                                <p class="preview-value">R$ 12.450,00</p>
+                            </div>
+                        </div>
+                        <div class="preview-chart">
+                            <div class="chart-bar" style="height: 70%; background-color: var(--success);"></div>
+                            <div class="chart-bar" style="height: 40%; background-color: var(--warning);"></div>
+                            <div class="chart-bar" style="height: 60%; background-color: var(--danger);"></div>
+                            <div class="chart-bar" style="height: 30%; background-color: var(--primary);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Funcionalidades <span class="highlight">Poderosas</span></h2>
+            <p class="section-subtitle">Tudo o que você precisa para tomar controle das suas finanças</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="feature-title">Análise Visual</h3>
+                    <p class="feature-description">
+                        Gráficos interativos para visualizar seus gastos e receitas de forma clara e intuitiva.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="feature-title">Metas Financeiras</h3>
+                    <p class="feature-description">
+                        Defina e acompanhe metas de economia, investimento e redução de dívidas.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Acesso Multiplataforma</h3>
+                    <p class="feature-description">
+                        Acesse suas finanças de qualquer dispositivo, sempre com dados sincronizados.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Segurança Máxima</h3>
+                    <p class="feature-description">
+                        Seus dados financeiros protegidos com criptografia de última geração.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title">Insights Automáticos</h3>
+                    <p class="feature-description">
+                        Receba recomendações inteligentes para melhorar sua saúde financeira.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="feature-title">Relatórios Detalhados</h3>
+                    <p class="feature-description">
+                        Gere relatórios completos para análise mensal, trimestral ou anual.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Como <span class="highlight">Funciona</span></h2>
+            <p class="section-subtitle">Três passos simples para transformar suas finanças</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Cadastre-se</h3>
+                    <p class="step-description">
+                        Crie sua conta gratuitamente em menos de 2 minutos.
+                    </p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Adicione suas finanças</h3>
+                    <p class="step-description">
+                        Insira suas receitas, despesas e metas financeiras.
+                    </p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Controle total</h3>
+                    <p class="step-description">
+                        Acompanhe seus progressos e tome decisões financeiras inteligentes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Transforme sua vida financeira hoje</h2>
+                <p class="cta-subtitle">
+                    Junte-se a mais de 50.000 pessoas que já controlam suas finanças com o FinDash Pro.
+                </p>
+                <a href="auth.html?register=true" class="btn-primary btn-large">
+                    Começar Agora <i class="fas fa-rocket"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>FinDash</span>Pro
+                    </a>
+                    <p class="footer-description">
+                        A ferramenta completa para gestão financeira pessoal.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Produto</h4>
+                    <a href="#features" class="footer-link">Funcionalidades</a>
+                    <a href="#how-it-works" class="footer-link">Como Funciona</a>
+                    <a href="#" class="footer-link">Planos</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Empresa</h4>
+                    <a href="#" class="footer-link">Sobre Nós</a>
+                    <a href="#" class="footer-link">Contato</a>
+                    <a href="#" class="footer-link">Blog</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Legal</h4>
+                    <a href="#" class="footer-link">Termos de Uso</a>
+                    <a href="#" class="footer-link">Política de Privacidade</a>
+                    <a href="#" class="footer-link">Cookies</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2023 FinDash Pro. Todos os direitos reservados.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

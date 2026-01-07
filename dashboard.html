@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinDash Pro | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <style>
+        /* Dashboard specific styles - Adicionar ao final */
+        
+        /* Content sections - Initially hidden */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Budget section */
+        .budget-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .budget-category {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .budget-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .budget-amount {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .budget-progress {
+            margin-bottom: 10px;
+        }
+        
+        .budget-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Goals section */
+        .goals-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .goal-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .goal-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .goal-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .goal-item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .goal-item-amount {
+            font-weight: 700;
+            color: var(--success);
+        }
+        
+        /* Reports section */
+        .reports-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .report-option {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .report-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .report-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .report-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Settings section */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .settings-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .settings-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .settings-group {
+            margin-bottom: 20px;
+        }
+        
+        .settings-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .settings-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        /* Help section */
+        .faq-list {
+            margin-top: 30px;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--box-shadow);
+            cursor: pointer;
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 0;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            margin-top: 15px;
+        }
+        
+        /* Dark theme adjustments for dashboard */
+        [data-theme="dark"] .budget-category,
+        [data-theme="dark"] .goal-item,
+        [data-theme="dark"] .report-option,
+        [data-theme="dark"] .settings-card,
+        [data-theme="dark"] .faq-item {
+            background-color: #2d2d2d;
+        }
+        
+        [data-theme="dark"] .settings-title {
+            border-bottom-color: #3d3d3d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>FinDash</span>Pro
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <div class="desktop-theme-toggle">
+                    <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <a href="#logout" class="nav-link" id="logoutBtn">Sair</a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar">JS</div>
+                    <div>
+                        <div class="user-name">João Silva</div>
+                        <div class="user-email">joao@email.com</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                
+                <a href="#transactions" class="menu-item" data-section="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transações
+                </a>
+                
+                <a href="#budget" class="menu-item" data-section="budget">
+                    <i class="fas fa-wallet"></i>
+                    Orçamento
+                </a>
+                
+                <a href="#goals" class="menu-item" data-section="goals">
+                    <i class="fas fa-bullseye"></i>
+                    Metas
+                </a>
+                
+                <a href="#reports" class="menu-item" data-section="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    Relatórios
+                </a>
+                
+                <div class="menu-divider"></div>
+                
+                <a href="#settings" class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    Configurações
+                </a>
+                
+                <a href="#help" class="menu-item" data-section="help">
+                    <i class="fas fa-question-circle"></i>
+                    Ajuda
+                </a>
+            </div>
+            
+            <div class="mobile-theme-toggle">
+                <span>Modo Escuro</span>
+                <button class="theme-toggle" id="mobileThemeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboardSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Dashboard Financeiro</h1>
+                        <p>Bem-vindo de volta, João! Aqui está o resumo das suas finanças.</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-icon" id="addTransactionBtn" title="Adicionar transação">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        
+                        <button class="btn-icon" id="notificationBtn" title="Notificações">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        
+                        <button class="btn-icon" id="refreshBtn" title="Atualizar dados">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card income">
+                        <div class="stat-header">
+                            <div class="stat-title">Receitas</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">R$ 8.450,00</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% vs último mês
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card expense">
+                        <div class="stat-header">
+                            <div class="stat-title">Despesas</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">R$ 3.920,00</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> 5% vs último mês
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card balance">
+                        <div class="stat-header">
+                            <div class="stat-title">Saldo Atual</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">R$ 4.530,00</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 18% vs último mês
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card savings">
+                        <div class="stat-header">
+                            <div class="stat-title">Economias</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">R$ 12.450,00</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8% vs último mês
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Despesas por Categoria</h3>
+                            <select class="form-input" style="width: auto; padding: 8px 15px;">
+                                <option>Últimos 30 dias</option>
+                                <option>Últimos 90 dias</option>
+                                <option>Este ano</option>
+                            </select>
+                        </div>
+                        <div class="chart-container" id="categoryChart">
+                            <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 100%; padding: 20px 0;">
+                                <div style="text-align: center;">
+                                    <div style="width: 40px; height: 120px; background-color: var(--primary); border-radius: 4px; margin: 0 auto 10px;"></div>
+                                    <small>Alimentação</small>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="width: 40px; height: 80px; background-color: var(--success); border-radius: 4px; margin: 0 auto 10px;"></div>
+                                    <small>Transporte</small>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="width: 40px; height: 160px; background-color: var(--warning); border-radius: 4px; margin: 0 auto 10px;"></div>
+                                    <small>Moradia</small>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="width: 40px; height: 60px; background-color: var(--danger); border-radius: 4px; margin: 0 auto 10px;"></div>
+                                    <small>Lazer</small>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="width: 40px; height: 100px; background-color: var(--secondary); border-radius: 4px; margin: 0 auto 10px;"></div>
+                                    <small>Educação</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Balanço Mensal</h3>
+                            <select class="form-input" style="width: auto; padding: 8px 15px;">
+                                <option>2023</option>
+                                <option>2022</option>
+                                <option>2021</option>
+                            </select>
+                        </div>
+                        <div class="chart-container" id="balanceChart">
+                            <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+                                <div style="text-align: center;">
+                                    <div style="width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(var(--success) 0% 65%, var(--danger) 65% 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                                        <div style="width: 100px; height: 100px; background-color: white; border-radius: 50%;"></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: center; gap: 20px;">
+                                        <div><span style="display: inline-block; width: 12px; height: 12px; background-color: var(--success); border-radius: 2px; margin-right: 5px;"></span> Receitas</div>
+                                        <div><span style="display: inline-block; width: 12px; height: 12px; background-color: var(--danger); border-radius: 2px; margin-right: 5px;"></span> Despesas</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="transactions-card">
+                    <div class="transactions-header">
+                        <h3 class="transactions-title">Transações Recentes</h3>
+                        <button class="btn-secondary" id="viewAllTransactions" style="padding: 10px 20px;">
+                            Ver Todas <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="transaction-category">
+                                        <div class="category-icon" style="background-color: rgba(239, 71, 111, 0.1); color: var(--danger);">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                        <div>
+                                            <div class="category-name">Supermercado</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray);">Compra semanal</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Alimentação</td>
+                                <td>15/10/2023</td>
+                                <td class="transaction-amount transaction-expense">- R$ 245,90</td>
+                                <td><span class="transaction-status status-completed">Concluído</span></td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="transaction-category">
+                                        <div class="category-icon" style="background-color: rgba(6, 214, 160, 0.1); color: var(--success);">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                        <div>
+                                            <div class="category-name">Salário</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray);">Empresa XYZ</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Rendimento</td>
+                                <td>10/10/2023</td>
+                                <td class="transaction-amount transaction-income">+ R$ 4.500,00</td>
+                                <td><span class="transaction-status status-completed">Concluído</span></td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="transaction-category">
+                                        <div class="category-icon" style="background-color: rgba(67, 97, 238, 0.1); color: var(--primary);">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div>
+                                            <div class="category-name">Energia Elétrica</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray);">Conta mensal</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Moradia</td>
+                                <td>08/10/2023</td>
+                                <td class="transaction-amount transaction-expense">- R$ 180,50</td>
+                                <td><span class="transaction-status status-completed">Concluído</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Financial Goals -->
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <h3 class="goal-title">Viagem para Europa</h3>
+                            <i class="fas fa-plane" style="color: var(--primary); font-size: 1.5rem;"></i>
+                        </div>
+                        
+                        <div class="goal-progress">
+                            <div class="progress-info">
+                                <span>R$ 8.500,00</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-details">
+                            <div>
+                                <div class="goal-amount">R$ 10.600,00</div>
+                                <div class="goal-date">Meta total</div>
+                            </div>
+                            <div>
+                                <div class="goal-amount">Jun/2024</div>
+                                <div class="goal-date">Data prevista</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <h3 class="goal-title">Reserva de Emergência</h3>
+                            <i class="fas fa-shield-alt" style="color: var(--success); font-size: 1.5rem;"></i>
+                        </div>
+                        
+                        <div class="goal-progress">
+                            <div class="progress-info">
+                                <span>R$ 15.000,00</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-details">
+                            <div>
+                                <div class="goal-amount">R$ 25.000,00</div>
+                                <div class="goal-date">Meta total</div>
+                            </div>
+                            <div>
+                                <div class="goal-amount">Dez/2024</div>
+                                <div class="goal-date">Data prevista</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transactions Section -->
+            <div class="content-section" id="transactionsSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Transações</h1>
+                        <p>Gerencie todas as suas receitas e despesas</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle2">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-primary" id="addNewTransaction">
+                            <i class="fas fa-plus"></i> Nova Transação
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="transactions-card">
+                    <div class="transactions-header">
+                        <h3 class="transactions-title">Todas as Transações</h3>
+                        <div style="display: flex; gap: 10px;">
+                            <select class="form-input" style="width: auto; padding: 8px 15px;">
+                                <option>Todos os meses</option>
+                                <option>Outubro 2023</option>
+                                <option>Setembro 2023</option>
+                            </select>
+                            <select class="form-input" style="width: auto; padding: 8px 15px;">
+                                <option>Todas as categorias</option>
+                                <option>Alimentação</option>
+                                <option>Transporte</option>
+                                <option>Moradia</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="transaction-category">
+                                        <div class="category-icon" style="background-color: rgba(239, 71, 111, 0.1); color: var(--danger);">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                        <div>
+                                            <div class="category-name">Supermercado</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray);">Compra semanal</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Alimentação</td>
+                                <td>15/10/2023</td>
+                                <td class="transaction-amount transaction-expense">- R$ 245,90</td>
+                                <td>
+                                    <button class="btn-icon" style="width: 35px; height: 35px; margin-right: 5px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" style="width: 35px; height: 35px; background-color: rgba(239, 71, 111, 0.1); color: var(--danger);">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="transaction-category">
+                                        <div class="category-icon" style="background-color: rgba(6, 214, 160, 0.1); color: var(--success);">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                        <div>
+                                            <div class="category-name">Salário</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray);">Empresa XYZ</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Rendimento</td>
+                                <td>10/10/2023</td>
+                                <td class="transaction-amount transaction-income">+ R$ 4.500,00</td>
+                                <td>
+                                    <button class="btn-icon" style="width: 35px; height: 35px; margin-right: 5px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" style="width: 35px; height: 35px; background-color: rgba(239, 71, 111, 0.1); color: var(--danger);">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="transaction-category">
+                                        <div class="category-icon" style="background-color: rgba(67, 97, 238, 0.1); color: var(--primary);">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div>
+                                            <div class="category-name">Energia Elétrica</div>
+                                            <div style="font-size: 0.8rem; color: var(--gray);">Conta mensal</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Moradia</td>
+                                <td>08/10/2023</td>
+                                <td class="transaction-amount transaction-expense">- R$ 180,50</td>
+                                <td>
+                                    <button class="btn-icon" style="width: 35px; height: 35px; margin-right: 5px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon" style="width: 35px; height: 35px; background-color: rgba(239, 71, 111, 0.1); color: var(--danger);">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Budget Section -->
+            <div class="content-section" id="budgetSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Orçamento Mensal</h1>
+                        <p>Controle seus gastos e planeje seus orçamentos</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle3">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-primary" id="createBudget">
+                            <i class="fas fa-plus"></i> Criar Orçamento
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="budget-categories">
+                    <div class="budget-category">
+                        <div class="budget-header">
+                            <div class="budget-title">Alimentação</div>
+                            <div class="budget-amount">R$ 800,00</div>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-info">
+                                <span>Gasto: R$ 650,00</span>
+                                <span>81%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 81%; background-color: var(--warning);"></div>
+                            </div>
+                        </div>
+                        <div class="budget-stats">
+                            <span>Restante: R$ 150,00</span>
+                            <span>Atualizado hoje</span>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-category">
+                        <div class="budget-header">
+                            <div class="budget-title">Transporte</div>
+                            <div class="budget-amount">R$ 400,00</div>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-info">
+                                <span>Gasto: R$ 320,00</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%; background-color: var(--primary);"></div>
+                            </div>
+                        </div>
+                        <div class="budget-stats">
+                            <span>Restante: R$ 80,00</span>
+                            <span>Atualizado hoje</span>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-category">
+                        <div class="budget-header">
+                            <div class="budget-title">Lazer</div>
+                            <div class="budget-amount">R$ 300,00</div>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-info">
+                                <span>Gasto: R$ 280,00</span>
+                                <span>93%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 93%; background-color: var(--danger);"></div>
+                            </div>
+                        </div>
+                        <div class="budget-stats">
+                            <span>Restante: R$ 20,00</span>
+                            <span>Atualizado hoje</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Goals Section -->
+            <div class="content-section" id="goalsSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Metas Financeiras</h1>
+                        <p>Defina e acompanhe seus objetivos financeiros</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle4">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-primary" id="createGoal">
+                            <i class="fas fa-plus"></i> Nova Meta
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="goals-list">
+                    <div class="goal-item">
+                        <div class="goal-item-header">
+                            <div class="goal-item-title">Viagem para Europa</div>
+                            <div class="goal-item-amount">R$ 10.600,00</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-info">
+                                <span>R$ 8.500,00</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="goal-details">
+                            <div>
+                                <div>Meta: Jun/2024</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Data prevista</div>
+                            </div>
+                            <button class="btn-secondary" style="padding: 8px 15px;">
+                                Detalhes
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="goal-item">
+                        <div class="goal-item-header">
+                            <div class="goal-item-title">Reserva de Emergência</div>
+                            <div class="goal-item-amount">R$ 25.000,00</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-info">
+                                <span>R$ 15.000,00</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="goal-details">
+                            <div>
+                                <div>Meta: Dez/2024</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Data prevista</div>
+                            </div>
+                            <button class="btn-secondary" style="padding: 8px 15px;">
+                                Detalhes
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="goal-item">
+                        <div class="goal-item-header">
+                            <div class="goal-item-title">Novo Notebook</div>
+                            <div class="goal-item-amount">R$ 8.000,00</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-info">
+                                <span>R$ 3.200,00</span>
+                                <span>40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div class="goal-details">
+                            <div>
+                                <div>Meta: Mar/2024</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Data prevista</div>
+                            </div>
+                            <button class="btn-secondary" style="padding: 8px 15px;">
+                                Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reports Section -->
+            <div class="content-section" id="reportsSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Relatórios</h1>
+                        <p>Análises detalhadas do seu comportamento financeiro</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle5">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-primary" id="exportReport">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reports-options">
+                    <div class="report-option" data-report="monthly">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="report-title">Relatório Mensal</div>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Análise detalhada do mês atual</p>
+                    </div>
+                    
+                    <div class="report-option" data-report="category">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="report-title">Por Categoria</div>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Gastos por categoria de despesa</p>
+                    </div>
+                    
+                    <div class="report-option" data-report="yearly">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="report-title">Anual</div>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Visão geral do ano financeiro</p>
+                    </div>
+                    
+                    <div class="report-option" data-report="goals">
+                        <div class="report-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="report-title">Progresso de Metas</div>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Acompanhamento de objetivos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Section -->
+            <div class="content-section" id="settingsSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Configurações</h1>
+                        <p>Personalize sua experiência no FinDash Pro</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle6">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-primary" id="saveSettings">
+                            <i class="fas fa-save"></i> Salvar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3 class="settings-title">Conta</h3>
+                        
+                        <div class="settings-group">
+                            <label class="settings-label" for="userName">Nome</label>
+                            <input type="text" id="userName" class="form-input" value="João Silva">
+                        </div>
+                        
+                        <div class="settings-group">
+                            <label class="settings-label" for="userEmail">E-mail</label>
+                            <input type="email" id="userEmail" class="form-input" value="joao@email.com">
+                        </div>
+                        
+                        <div class="settings-group">
+                            <label class="settings-label" for="userCurrency">Moeda</label>
+                            <select id="userCurrency" class="form-input">
+                                <option value="BRL" selected>Real Brasileiro (R$)</option>
+                                <option value="USD">Dólar Americano ($)</option>
+                                <option value="EUR">Euro (€)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3 class="settings-title">Notificações</h3>
+                        
+                        <div class="settings-group">
+                            <label class="form-check" style="margin-bottom: 15px;">
+                                <input type="checkbox" id="notifTransactions" class="form-check-input" checked>
+                                <label class="form-check-label" for="notifTransactions">
+                                    Novas transações
+                                </label>
+                            </label>
+                            
+                            <label class="form-check" style="margin-bottom: 15px;">
+                                <input type="checkbox" id="notifBudget" class="form-check-input" checked>
+                                <label class="form-check-label" for="notifBudget">
+                                    Alerta de orçamento
+                                </label>
+                            </label>
+                            
+                            <label class="form-check" style="margin-bottom: 15px;">
+                                <input type="checkbox" id="notifGoals" class="form-check-input" checked>
+                                <label class="form-check-label" for="notifGoals">
+                                    Progresso de metas
+                                </label>
+                            </label>
+                            
+                            <label class="form-check">
+                                <input type="checkbox" id="notifWeekly" class="form-check-input">
+                                <label class="form-check-label" for="notifWeekly">
+                                    Relatório semanal
+                                </label>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3 class="settings-title">Privacidade</h3>
+                        
+                        <div class="settings-group">
+                            <label class="settings-label">Visibilidade do perfil</label>
+                            <select class="form-input">
+                                <option selected>Privado</option>
+                                <option>Somente amigos</option>
+                                <option>Público</option>
+                            </select>
+                            <div class="settings-description">
+                                Controla quem pode ver seu perfil
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <button class="btn-secondary" style="width: 100%; margin-top: 10px;">
+                                <i class="fas fa-download"></i> Exportar meus dados
+                            </button>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <button class="btn-secondary" style="width: 100%; background-color: rgba(239, 71, 111, 0.1); color: var(--danger); border-color: var(--danger);">
+                                <i class="fas fa-trash"></i> Excluir minha conta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="content-section" id="helpSection">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="header-title">Ajuda & Suporte</h1>
+                        <p>Encontre respostas para suas dúvidas</p>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="sidebar-toggle" id="sidebarToggle7">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <button class="btn-primary" id="contactSupport">
+                            <i class="fas fa-headset"></i> Suporte
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Como adicionar uma nova transação?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Para adicionar uma nova transação, clique no botão "+" no canto superior direito do dashboard ou vá para a seção "Transações" e clique em "Nova Transação". Preencha os detalhes da transação e clique em salvar.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Como definir um orçamento mensal?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Vá para a seção "Orçamento" e clique em "Criar Orçamento". Defina o valor máximo para cada categoria de despesa. O sistema irá acompanhar seus gastos e alertar quando você estiver se aproximando do limite.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Como criar uma meta financeira?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Na seção "Metas", clique em "Nova Meta". Defina o valor da meta, a data desejada para alcançá-la e escolha uma categoria. Você pode acompanhar o progresso na seção de metas.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Como alterar minha senha?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Vá para "Configurações" > "Conta". Clique em "Alterar senha" e siga as instruções. Você receberá um e-mail com um link para redefinir sua senha.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Dashboard specific scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme toggle functionality
+            function setupThemeToggle() {
+                const themeToggle = document.getElementById('themeToggle');
+                const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+                const html = document.documentElement;
+                
+                // Check for saved theme or prefer-color-scheme
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                // Set initial theme
+                if (savedTheme === 'dark' || (savedTheme === 'auto' && prefersDark)) {
+                    html.setAttribute('data-theme', 'dark');
+                    updateThemeIcons('dark');
+                } else {
+                    html.setAttribute('data-theme', 'light');
+                    updateThemeIcons('light');
+                }
+                
+                // Toggle theme function
+                function toggleTheme() {
+                    const currentTheme = html.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    
+                    html.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                    updateThemeIcons(newTheme);
+                }
+                
+                // Update icon based on theme
+                function updateThemeIcons(theme) {
+                    const icons = document.querySelectorAll('.theme-toggle i');
+                    icons.forEach(icon => {
+                        icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+                    });
+                }
+                
+                // Add event listeners
+                if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+                if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Setup theme toggle
+            setupThemeToggle();
+            
+            // Section navigation
+            function setupSectionNavigation() {
+                const menuItems = document.querySelectorAll('.menu-item[data-section]');
+                const sections = document.querySelectorAll('.content-section');
+                
+                // Show section function
+                function showSection(sectionId) {
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Remove active class from all menu items
+                    menuItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Show selected section
+                    const targetSection = document.getElementById(`${sectionId}Section`);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                    
+                    // Add active class to clicked menu item
+                    const activeMenuItem = document.querySelector(`.menu-item[data-section="${sectionId}"]`);
+                    if (activeMenuItem) {
+                        activeMenuItem.classList.add('active');
+                    }
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 992) {
+                        const sidebar = document.getElementById('sidebar');
+                        sidebar.classList.remove('active');
+                    }
+                }
+                
+                // Add click event to menu items
+                menuItems.forEach(item => {
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const sectionId = this.getAttribute('data-section');
+                        showSection(sectionId);
+                    });
+                });
+                
+                // Show dashboard by default
+                showSection('dashboard');
+            }
+            
+            // Setup section navigation
+            setupSectionNavigation();
+            
+            // Sidebar toggle
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Setup all sidebar toggles
+            document.querySelectorAll('.sidebar-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            });
+            
+            // Close sidebar when clicking on main content on mobile
+            const mainContent = document.getElementById('mainContent');
+            if (mainContent) {
+                mainContent.addEventListener('click', function() {
+                    if (window.innerWidth <= 992 && sidebar.classList.contains('active')) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Logout button
+            document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'index.html';
+            });
+            
+            // Add transaction button
+            document.getElementById('addTransactionBtn')?.addEventListener('click', function() {
+                showSection('transactions');
+                // In a real app, this would open a modal
+                const addBtn = document.getElementById('addNewTransaction');
+                if (addBtn) addBtn.click();
+            });
+            
+            // View all transactions
+            document.getElementById('viewAllTransactions')?.addEventListener('click', function() {
+                showSection('transactions');
+            });
+            
+            // Add new transaction
+            document.getElementById('addNewTransaction')?.addEventListener('click', function() {
+                // In a real app, this would open a modal
+                console.log('Abrir modal para nova transação');
+            });
+            
+            // Create budget
+            document.getElementById('createBudget')?.addEventListener('click', function() {
+                // In a real app, this would open a modal
+                console.log('Abrir modal para criar orçamento');
+            });
+            
+            // Create goal
+            document.getElementById('createGoal')?.addEventListener('click', function() {
+                // In a real app, this would open a modal
+                console.log('Abrir modal para criar meta');
+            });
+            
+            // Export report
+            document.getElementById('exportReport')?.addEventListener('click', function() {
+                // In a real app, this would export data
+                console.log('Exportar relatório');
+            });
+            
+            // Save settings
+            document.getElementById('saveSettings')?.addEventListener('click', function() {
+                // In a real app, this would save settings
+                console.log('Configurações salvas');
+            });
+            
+            // Contact support
+            document.getElementById('contactSupport')?.addEventListener('click', function() {
+                // In a real app, this would open support chat
+                console.log('Abrir chat de suporte');
+            });
+            
+            // Report options
+            document.querySelectorAll('.report-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const reportType = this.getAttribute('data-report');
+                    console.log(`Gerar relatório: ${reportType}`);
+                });
+            });
+            
+            // FAQ toggle
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Refresh button
+            document.getElementById('refreshBtn')?.addEventListener('click', function() {
+                const refreshIcon = this.querySelector('i');
+                refreshIcon.style.transform = 'rotate(360deg)';
+                refreshIcon.style.transition = 'transform 0.5s ease';
+                
+                setTimeout(() => {
+                    refreshIcon.style.transform = 'rotate(0deg)';
+                }, 500);
+            });
+            
+            // Notification button
+            document.getElementById('notificationBtn')?.addEventListener('click', function() {
+                console.log('Mostrar notificações');
+            });
+        });
+    </script>
+</body>
+</html>

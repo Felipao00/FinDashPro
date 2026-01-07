@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinDash Pro | Login e Cadastro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <style>
+        /* Additional styles for auth page */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f2ff 100%);
+        }
+        
+        [data-theme="dark"] .auth-container {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        
+        .auth-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        [data-theme="dark"] .auth-card {
+            background-color: #2d2d2d;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        [data-theme="dark"] .auth-tabs {
+            border-bottom-color: #3d3d3d;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .auth-content {
+            padding: 40px;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .auth-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .auth-title {
+            color: #ffffff;
+        }
+        
+        .auth-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .form-label {
+            color: #ffffff;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .form-input {
+            background-color: #2d2d2d;
+            border-color: #3d3d3d;
+            color: #ffffff;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        [data-theme="dark"] .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .password-toggle-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .form-check-input {
+            margin-right: 10px;
+        }
+        
+        .form-check-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .form-check-label a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .form-check-label a:hover {
+            text-decoration: underline;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--gray);
+        }
+        
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--light-gray);
+        }
+        
+        [data-theme="dark"] .auth-divider::before,
+        [data-theme="dark"] .auth-divider::after {
+            background-color: #3d3d3d;
+        }
+        
+        .auth-divider span {
+            padding: 0 15px;
+        }
+        
+        .social-auth {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-auth-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--light-gray);
+            background: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            background-color: white;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .social-auth-btn {
+            background-color: #2d2d2d;
+            border-color: #3d3d3d;
+            color: #ffffff;
+        }
+        
+        .social-auth-btn.google:hover {
+            background-color: #f8f9fa;
+        }
+        
+        [data-theme="dark"] .social-auth-btn.google:hover {
+            background-color: #3d3d3d;
+        }
+        
+        .social-auth-btn.facebook {
+            background-color: #1877f2;
+            color: white;
+            border-color: #1877f2;
+        }
+        
+        .social-auth-btn.facebook:hover {
+            background-color: #166fe5;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            color: var(--gray);
+            margin-top: 20px;
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .auth-back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 20px;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .auth-back:hover {
+            text-decoration: underline;
+        }
+        
+        /* Error messages */
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .form-input.error {
+            border-color: var(--danger);
+        }
+        
+        /* Success message */
+        .success-message {
+            background-color: rgba(6, 214, 160, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .auth-content {
+                padding: 30px 20px;
+            }
+            
+            .social-auth {
+                flex-direction: column;
+            }
+            
+            .auth-back {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>FinDash</span>Pro
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="index.html#features" class="nav-link">Funcionalidades</a>
+                <a href="index.html#how-it-works" class="nav-link">Como Funciona</a>
+                <a href="auth.html" class="nav-link active">Login</a>
+                <div class="desktop-theme-toggle">
+                    <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <a href="auth.html?register=true" class="nav-btn">Cadastre-se Grátis</a>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="auth-tab" id="loginTab">Login</button>
+                <button class="auth-tab" id="registerTab">Cadastro</button>
+            </div>
+            
+            <div class="auth-content">
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> <span id="successText"></span>
+                </div>
+                
+                <!-- Login Form -->
+                <div class="auth-form" id="loginForm">
+                    <h2 class="auth-title">Bem-vindo de volta!</h2>
+                    <p class="auth-subtitle">Entre na sua conta para acessar suas finanças</p>
+                    
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label class="form-label" for="loginEmail">E-mail</label>
+                            <input type="email" id="loginEmail" class="form-input" placeholder="seu@email.com" required>
+                            <div class="error-message" id="loginEmailError">Por favor, insira um e-mail válido</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="loginPassword">Senha</label>
+                            <div class="password-toggle">
+                                <input type="password" id="loginPassword" class="form-input" placeholder="Sua senha" required>
+                                <button type="button" class="password-toggle-btn" id="toggleLoginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="loginPasswordError">Por favor, insira sua senha</div>
+                        </div>
+                        
+                        <div class="form-check">
+                            <input type="checkbox" id="rememberMe" class="form-check-input">
+                            <label class="form-check-label" for="rememberMe">
+                                Lembrar de mim
+                            </label>
+                            <a href="#" id="forgotPassword" style="margin-left: auto;">Esqueceu a senha?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary auth-btn">
+                            Entrar <i class="fas fa-sign-in-alt"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>Ou entre com</span>
+                    </div>
+                    
+                    <div class="social-auth">
+                        <button class="social-auth-btn google" id="googleLogin">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="social-auth-btn facebook" id="facebookLogin">
+                            <i class="fab fa-facebook-f"></i>
+                            Facebook
+                        </button>
+                    </div>
+                    
+                    <p class="auth-footer">
+                        Não tem uma conta? <a href="#" id="switchToRegister">Cadastre-se</a>
+                    </p>
+                </div>
+                
+                <!-- Register Form -->
+                <div class="auth-form" id="registerForm">
+                    <h2 class="auth-title">Crie sua conta</h2>
+                    <p class="auth-subtitle">Comece a gerenciar suas finanças de forma inteligente</p>
+                    
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label class="form-label" for="registerName">Nome completo</label>
+                            <input type="text" id="registerName" class="form-input" placeholder="Seu nome completo" required>
+                            <div class="error-message" id="registerNameError">Por favor, insira seu nome completo</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerEmail">E-mail</label>
+                            <input type="email" id="registerEmail" class="form-input" placeholder="seu@email.com" required>
+                            <div class="error-message" id="registerEmailError">Por favor, insira um e-mail válido</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerPassword">Senha</label>
+                            <div class="password-toggle">
+                                <input type="password" id="registerPassword" class="form-input" placeholder="Crie uma senha forte" required>
+                                <button type="button" class="password-toggle-btn" id="toggleRegisterPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="registerPasswordError">A senha deve ter pelo menos 8 caracteres</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerConfirmPassword">Confirmar senha</label>
+                            <div class="password-toggle">
+                                <input type="password" id="registerConfirmPassword" class="form-input" placeholder="Confirme sua senha" required>
+                                <button type="button" class="password-toggle-btn" id="toggleRegisterConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="registerConfirmPasswordError">As senhas não coincidem</div>
+                        </div>
+                        
+                        <div class="form-check">
+                            <input type="checkbox" id="acceptTerms" class="form-check-input" required>
+                            <label class="form-check-label" for="acceptTerms">
+                                Eu concordo com os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>
+                            </label>
+                            <div class="error-message" id="termsError" style="display: block; margin-top: 5px;">Você precisa aceitar os termos</div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary auth-btn">
+                            Criar conta <i class="fas fa-user-plus"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>Ou cadastre-se com</span>
+                    </div>
+                    
+                    <div class="social-auth">
+                        <button class="social-auth-btn google" id="googleRegister">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="social-auth-btn facebook" id="facebookRegister">
+                            <i class="fab fa-facebook-f"></i>
+                            Facebook
+                        </button>
+                    </div>
+                    
+                    <p class="auth-footer">
+                        Já tem uma conta? <a href="#" id="switchToLogin">Faça login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html" class="auth-back">
+        <i class="fas fa-arrow-left"></i> Voltar para a página inicial
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        // Auth page specific scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const registerParam = urlParams.get('register');
+            
+            // Elements
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const switchToRegister = document.getElementById('switchToRegister');
+            const switchToLogin = document.getElementById('switchToLogin');
+            
+            // Success message elements
+            const successMessage = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            
+            // Password toggle elements
+            const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+            const loginPassword = document.getElementById('loginPassword');
+            const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+            const registerPassword = document.getElementById('registerPassword');
+            const toggleRegisterConfirmPassword = document.getElementById('toggleRegisterConfirmPassword');
+            const registerConfirmPassword = document.getElementById('registerConfirmPassword');
+            
+            // Error message elements
+            const loginEmailError = document.getElementById('loginEmailError');
+            const loginPasswordError = document.getElementById('loginPasswordError');
+            const registerNameError = document.getElementById('registerNameError');
+            const registerEmailError = document.getElementById('registerEmailError');
+            const registerPasswordError = document.getElementById('registerPasswordError');
+            const registerConfirmPasswordError = document.getElementById('registerConfirmPasswordError');
+            const termsError = document.getElementById('termsError');
+            
+            // Show register form if URL has register parameter
+            if (registerParam === 'true') {
+                showRegisterForm();
+            } else {
+                showLoginForm();
+            }
+            
+            // Tab switching
+            loginTab.addEventListener('click', showLoginForm);
+            registerTab.addEventListener('click', showRegisterForm);
+            
+            // Switch between forms
+            switchToRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                showRegisterForm();
+            });
+            
+            switchToLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                showLoginForm();
+            });
+            
+            // Form functions
+            function showLoginForm() {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                hideSuccessMessage();
+            }
+            
+            function showRegisterForm() {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                hideSuccessMessage();
+            }
+            
+            function showSuccessMessage(message) {
+                successText.textContent = message;
+                successMessage.classList.add('show');
+                
+                // Hide after 3 seconds
+                setTimeout(hideSuccessMessage, 3000);
+            }
+            
+            function hideSuccessMessage() {
+                successMessage.classList.remove('show');
+            }
+            
+            // Password toggle functionality
+            toggleLoginPassword.addEventListener('click', function() {
+                const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                loginPassword.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            toggleRegisterPassword.addEventListener('click', function() {
+                const type = registerPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                registerPassword.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            toggleRegisterConfirmPassword.addEventListener('click', function() {
+                const type = registerConfirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                registerConfirmPassword.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            // Form validation functions
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function validatePassword(password) {
+                return password.length >= 8;
+            }
+            
+            function validateName(name) {
+                return name.trim().length >= 3;
+            }
+            
+            // Reset error states
+            function resetErrors() {
+                // Remove error classes from inputs
+                document.querySelectorAll('.form-input').forEach(input => {
+                    input.classList.remove('error');
+                });
+                
+                // Hide all error messages
+                document.querySelectorAll('.error-message').forEach(error => {
+                    error.classList.remove('show');
+                });
+            }
+            
+            // Show error function
+            function showError(inputElement, errorElement, message) {
+                inputElement.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+            
+            // Hide error function
+            function hideError(inputElement, errorElement) {
+                inputElement.classList.remove('error');
+                errorElement.classList.remove('show');
+            }
+            
+            // Real-time validation for login form
+            loginEmail.addEventListener('input', function() {
+                if (validateEmail(this.value)) {
+                    hideError(this, loginEmailError);
+                }
+            });
+            
+            loginPassword.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    hideError(this, loginPasswordError);
+                }
+            });
+            
+            // Real-time validation for register form
+            registerName.addEventListener('input', function() {
+                if (validateName(this.value)) {
+                    hideError(this, registerNameError);
+                }
+            });
+            
+            registerEmail.addEventListener('input', function() {
+                if (validateEmail(this.value)) {
+                    hideError(this, registerEmailError);
+                }
+            });
+            
+            registerPassword.addEventListener('input', function() {
+                if (validatePassword(this.value)) {
+                    hideError(this, registerPasswordError);
+                }
+                
+                // Also check confirm password
+                if (registerConfirmPassword.value && this.value !== registerConfirmPassword.value) {
+                    showError(registerConfirmPassword, registerConfirmPasswordError, 'As senhas não coincidem');
+                } else if (registerConfirmPassword.value) {
+                    hideError(registerConfirmPassword, registerConfirmPasswordError);
+                }
+            });
+            
+            registerConfirmPassword.addEventListener('input', function() {
+                if (this.value === registerPassword.value) {
+                    hideError(this, registerConfirmPasswordError);
+                } else {
+                    showError(this, registerConfirmPasswordError, 'As senhas não coincidem');
+                }
+            });
+            
+            // Terms checkbox
+            document.getElementById('acceptTerms').addEventListener('change', function() {
+                if (this.checked) {
+                    termsError.classList.remove('show');
+                }
+            });
+            
+            // Forgot password
+            document.getElementById('forgotPassword').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSuccessMessage('Um e-mail para redefinição de senha foi enviado!');
+            });
+            
+            // Form submission - Login
+            document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+                e.preventDefault();
+                resetErrors();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                let isValid = true;
+                
+                // Validate email
+                if (!validateEmail(email)) {
+                    showError(loginEmail, loginEmailError, 'Por favor, insira um e-mail válido');
+                    isValid = false;
+                }
+                
+                // Validate password
+                if (!password) {
+                    showError(loginPassword, loginPasswordError, 'Por favor, insira sua senha');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulate login - In a real app, you would make an API call here
+                    showSuccessMessage('Login realizado com sucesso! Redirecionando...');
+                    
+                    // Redirect to dashboard after 1 second
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                }
+            });
+            
+            // Form submission - Register
+            document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+                e.preventDefault();
+                resetErrors();
+                
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                const acceptTerms = document.getElementById('acceptTerms').checked;
+                
+                let isValid = true;
+                
+                // Validate name
+                if (!validateName(name)) {
+                    showError(registerName, registerNameError, 'Por favor, insira seu nome completo');
+                    isValid = false;
+                }
+                
+                // Validate email
+                if (!validateEmail(email)) {
+                    showError(registerEmail, registerEmailError, 'Por favor, insira um e-mail válido');
+                    isValid = false;
+                }
+                
+                // Validate password
+                if (!validatePassword(password)) {
+                    showError(registerPassword, registerPasswordError, 'A senha deve ter pelo menos 8 caracteres');
+                    isValid = false;
+                }
+                
+                // Validate confirm password
+                if (password !== confirmPassword) {
+                    showError(registerConfirmPassword, registerConfirmPasswordError, 'As senhas não coincidem');
+                    isValid = false;
+                }
+                
+                // Validate terms
+                if (!acceptTerms) {
+                    termsError.classList.add('show');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulate registration - In a real app, you would make an API call here
+                    showSuccessMessage('Conta criada com sucesso! Redirecionando...');
+                    
+                    // Redirect to dashboard after 1 second
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                }
+            });
+            
+            // Social auth buttons
+            document.getElementById('googleLogin').addEventListener('click', function() {
+                showSuccessMessage('Redirecionando para autenticação com Google...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            });
+            
+            document.getElementById('facebookLogin').addEventListener('click', function() {
+                showSuccessMessage('Redirecionando para autenticação com Facebook...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            });
+            
+            document.getElementById('googleRegister').addEventListener('click', function() {
+                showSuccessMessage('Redirecionando para autenticação com Google...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            });
+            
+            document.getElementById('facebookRegister').addEventListener('click', function() {
+                showSuccessMessage('Redirecionando para autenticação com Facebook...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            });
+            
+            // Add theme toggle to mobile menu
+            const navMenu = document.querySelector('.nav-menu');
+            if (navMenu) {
+                // Check if mobile theme toggle already exists
+                if (!document.getElementById('mobileThemeToggle')) {
+                    const mobileThemeToggle = document.createElement('div');
+                    mobileThemeToggle.className = 'mobile-theme-toggle';
+                    mobileThemeToggle.innerHTML = `
+                        <span>Modo Escuro</span>
+                        <button class="theme-toggle" id="mobileThemeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    `;
+                    navMenu.appendChild(mobileThemeToggle);
+                    
+                    // Add event listener to mobile theme toggle
+                    document.getElementById('mobileThemeToggle').addEventListener('click', function() {
+                        const themeToggle = document.getElementById('themeToggle');
+                        if (themeToggle) themeToggle.click();
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
